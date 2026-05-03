@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Calendar, Clock, X } from 'lucide-react';
 import { useMyBookings, useCancelBooking } from '@/hooks/useBookings';
+import type { Booking } from '@/types';
 import { useAuth } from '@/hooks/useAuth';
 import { formatDate, formatTime, bookingStatusColor } from '@/lib/utils';
 import Link from 'next/link';
@@ -52,7 +53,7 @@ export default function MyBookingsPage() {
           </div>
         ) : (
           <div className="space-y-4">
-            {bookings.map((b) => (
+            {bookings.map((b: Booking) => (
               <div key={b.id} className="rounded-2xl border bg-white p-6 shadow-sm">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1 min-w-0">

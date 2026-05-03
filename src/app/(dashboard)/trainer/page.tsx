@@ -27,9 +27,9 @@ export default function TrainerDashboard() {
   });
 
   const today = new Date().toISOString().split('T')[0];
-  const todayBookings = (bookings ?? []).filter((b) => b.date === today);
-  const upcoming = (bookings ?? []).filter((b) => b.date >= today && b.status !== 'cancelled');
-  const completed = (bookings ?? []).filter((b) => b.status === 'completed');
+  const todayBookings = (bookings ?? []).filter((b: Booking) => b.date === today);
+  const upcoming = (bookings ?? []).filter((b: Booking) => b.date >= today && b.status !== 'cancelled');
+  const completed = (bookings ?? []).filter((b: Booking) => b.status === 'completed');
 
   return (
     <div className="space-y-8">
@@ -57,7 +57,7 @@ export default function TrainerDashboard() {
             <Clock className="h-4 w-4 text-sage-600" /> Today&apos;s Sessions
           </h2>
           <div className="space-y-3">
-            {todayBookings.map((b) => (
+            {todayBookings.map((b: Booking) => (
               <div key={b.id} className="flex items-center gap-4 p-4 rounded-xl bg-sage-50 border border-sage-100">
                 <div className="text-center min-w-[60px]">
                   <p className="text-sm font-bold text-sage-700">{formatTime(b.start_time)}</p>
@@ -94,7 +94,7 @@ export default function TrainerDashboard() {
               <tr><td colSpan={5} className="py-10 text-center text-muted-foreground">Loading…</td></tr>
             ) : (bookings ?? []).length === 0 ? (
               <tr><td colSpan={5} className="py-10 text-center text-muted-foreground">No sessions yet.</td></tr>
-            ) : (bookings ?? []).map((b) => (
+            ) : (bookings ?? []).map((b: Booking) => (
               <tr key={b.id} className="hover:bg-muted/20">
                 <td className="py-3 pl-6 pr-4 font-medium">{(b as any).users?.name}</td>
                 <td className="py-3 px-4 text-muted-foreground">{(b as any).services?.name}</td>

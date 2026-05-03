@@ -47,7 +47,7 @@ export default function AdminUsersPage() {
     onError: () => toast.error('Failed to delete user'),
   });
 
-  const filtered = (users ?? []).filter((u) => {
+  const filtered = (users ?? []).filter((u: User) => {
     if (!search) return true;
     const q = search.toLowerCase();
     return u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q);
@@ -104,7 +104,7 @@ export default function AdminUsersPage() {
               <tr><td colSpan={6} className="py-10 text-center text-muted-foreground">Loading…</td></tr>
             ) : filtered.length === 0 ? (
               <tr><td colSpan={6} className="py-10 text-center text-muted-foreground">No users found.</td></tr>
-            ) : filtered.map((u) => (
+            ) : filtered.map((u: User) => (
               <tr key={u.id} className="hover:bg-muted/20">
                 <td className="py-3 pl-6 pr-4">
                   <div className="flex items-center gap-3">

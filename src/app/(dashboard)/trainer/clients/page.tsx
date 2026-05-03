@@ -24,7 +24,7 @@ export default function TrainerClientsPage() {
 
   // Deduplicate clients
   const clientMap = new Map<string, any>();
-  (bookings ?? []).forEach((b) => {
+  (bookings ?? []).forEach((b: Booking) => {
     const c = (b as any).users;
     if (c && !clientMap.has(c.id)) {
       clientMap.set(c.id, { ...c, sessions: 0, lastSession: b.date });

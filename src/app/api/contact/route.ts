@@ -1,5 +1,4 @@
 import { NextResponse } from 'next/server';
-import { createClient } from '@/lib/supabase/server';
 
 export async function POST(request: Request) {
   try {
@@ -10,13 +9,14 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
-    const supabase = await createClient();
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+    const res = await fetch(`${apiUrl}/contact`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, phone, subject, message }),
+    });
 
-    const { error } = await supabase
-      .from('contact_messages')
-      .insert({ name, email, phone, subject, message });
-
-    if (error) {
+    if (!res.ok) {
       return NextResponse.json({ error: 'Failed to save message' }, { status: 500 });
     }
 

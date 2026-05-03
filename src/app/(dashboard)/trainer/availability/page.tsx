@@ -39,7 +39,7 @@ export default function TrainerAvailabilityPage() {
   useEffect(() => {
     if (existing && existing.length > 0) {
       const updated = defaultSlots();
-      existing.forEach((a) => {
+      existing.forEach((a: Availability) => {
         updated[a.day_of_week] = { enabled: true, start_time: a.start_time, end_time: a.end_time };
       });
       setSlots(updated);

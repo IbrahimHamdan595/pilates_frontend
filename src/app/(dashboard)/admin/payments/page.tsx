@@ -60,7 +60,7 @@ export default function AdminPaymentsPage() {
               <tr><td colSpan={5} className="py-10 text-center text-muted-foreground">Loading…</td></tr>
             ) : (payments ?? []).length === 0 ? (
               <tr><td colSpan={5} className="py-10 text-center text-muted-foreground">No payments yet.</td></tr>
-            ) : (payments ?? []).map((p) => (
+            ) : (payments ?? []).map((p: Payment) => (
               <tr key={p.id} className="hover:bg-muted/20">
                 <td className="py-3 pl-6 pr-4 font-medium">{(p as any).users?.name}</td>
                 <td className="py-3 px-4 font-semibold text-sage-700">{formatCurrency(p.amount, p.currency)}</td>

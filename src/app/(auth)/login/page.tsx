@@ -7,43 +7,31 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import { Eye, EyeOff } from 'lucide-react';
-import { createClient } from '@/lib/supabase/client';
+import { authApi } from '@/lib/api';
 import { loginSchema, type LoginFormData } from '@/lib/validations';
 
 export default function LoginPage() {
   const [showPass, setShowPass] = useState(false);
   const router = useRouter();
-  const supabase = createClient();
 
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
   });
 
   const onSubmit = async ({ email, password }: LoginFormData) => {
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    try {
+      const data = await authApi.login({ email, password });
+      localStorage.setItem('access_token', data.access_token);
+      document.cookie = `access_token=${data.access_token}; path=/; max-age=${60 * 60 * 24 * 7}`;
 
-    if (error) {
+      toast.success('Welcome back!');
+
+      if (data.user?.role === 'admin') router.push('/admin');
+      else if (data.user?.role === 'trainer') router.push('/trainer');
+      else router.push('/');
+    } catch {
       toast.error('Invalid email or password');
-      return;
     }
-
-    // Store token for API calls
-    if (data.session?.access_token) {
-      localStorage.setItem('access_token', data.session.access_token);
-    }
-
-    // Fetch role and redirect
-    const { data: profile } = await supabase
-      .from('users')
-      .select('role')
-      .eq('auth_id', data.user.id)
-      .single();
-
-    toast.success('Welcome back!');
-
-    if (profile?.role === 'admin') router.push('/admin');
-    else if (profile?.role === 'trainer') router.push('/trainer');
-    else router.push('/');
   };
 
   return (

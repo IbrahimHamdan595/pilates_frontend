@@ -82,7 +82,7 @@ export default function AdminServicesPage() {
         <p className="text-muted-foreground">Loading…</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-          {(services ?? []).map((s) => (
+          {(services ?? []).map((s: Service) => (
             <div key={s.id} className="rounded-xl border bg-card p-6 shadow-sm">
               <div className="flex items-start justify-between mb-3">
                 <div>

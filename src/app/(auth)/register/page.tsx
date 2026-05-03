@@ -8,13 +8,11 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import { Eye, EyeOff } from 'lucide-react';
 import { authApi } from '@/lib/api';
-import { createClient } from '@/lib/supabase/client';
 import { registerSchema, type RegisterFormData } from '@/lib/validations';
 
 export default function RegisterPage() {
   const [showPass, setShowPass] = useState(false);
   const router = useRouter();
-  const supabase = createClient();
 
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<RegisterFormData>({
     resolver: zodResolver(registerSchema),
@@ -24,15 +22,10 @@ export default function RegisterPage() {
     try {
       await authApi.register(data);
 
-      // Sign in immediately after registration
-      const { data: authData, error } = await supabase.auth.signInWithPassword({
-        email: data.email,
-        password: data.password,
-      });
-
-      if (!error && authData.session) {
-        localStorage.setItem('access_token', authData.session.access_token);
-      }
+      // Auto-login after registration
+      const loginData = await authApi.login({ email: data.email, password: data.password });
+      localStorage.setItem('access_token', loginData.access_token);
+      document.cookie = `access_token=${loginData.access_token}; path=/; max-age=${60 * 60 * 24 * 7}`;
 
       toast.success('Account created! Welcome to Pelates.');
       router.push('/');

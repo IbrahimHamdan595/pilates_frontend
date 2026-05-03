@@ -34,7 +34,7 @@ export default function AdminBookingsPage() {
     onError: () => toast.error('Failed to update booking'),
   });
 
-  const filtered = (bookings ?? []).filter((b) => {
+  const filtered = (bookings ?? []).filter((b: Booking) => {
     if (!search) return true;
     const q = search.toLowerCase();
     return (
@@ -96,7 +96,7 @@ export default function AdminBookingsPage() {
               ) : filtered.length === 0 ? (
                 <tr><td colSpan={6} className="py-10 text-center text-muted-foreground">No bookings found.</td></tr>
               ) : (
-                filtered.map((b) => (
+                filtered.map((b: Booking) => (
                   <tr key={b.id} className="hover:bg-muted/20">
                     <td className="py-3 pl-6 pr-4 font-medium">{(b as any).users?.name}</td>
                     <td className="py-3 px-4 text-muted-foreground">{(b as any).trainers?.users?.name}</td>

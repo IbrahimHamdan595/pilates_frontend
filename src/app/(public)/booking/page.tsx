@@ -105,7 +105,7 @@ export default function BookingPage() {
                   <Calendar className="h-5 w-5 text-sage-600" /> Choose a Service
                 </h2>
                 <div className="grid gap-3">
-                  {services?.map((s) => (
+                  {services?.map((s: Service) => (
                     <label key={s.id} className={`flex items-center justify-between p-4 rounded-xl border-2 cursor-pointer transition-colors
                       ${watch('service_id') === s.id ? 'border-sage-600 bg-sage-50' : 'border-sage-100 hover:border-sage-300'}`}>
                       <input type="radio" value={s.id} {...register('service_id')} className="sr-only" />
@@ -132,7 +132,7 @@ export default function BookingPage() {
                   <User className="h-5 w-5 text-sage-600" /> Choose a Trainer
                 </h2>
                 <div className="grid gap-3">
-                  {trainers?.map((t) => (
+                  {trainers?.map((t: Trainer) => (
                     <label key={t.id} className={`flex items-center gap-4 p-4 rounded-xl border-2 cursor-pointer transition-colors
                       ${watch('trainer_id') === t.id ? 'border-sage-600 bg-sage-50' : 'border-sage-100 hover:border-sage-300'}`}>
                       <input type="radio" value={t.id} {...register('trainer_id')} className="sr-only" />
@@ -180,7 +180,7 @@ export default function BookingPage() {
                       <p className="text-sm text-muted-foreground py-4 text-center">No available slots on this date.</p>
                     ) : (
                       <div className="grid grid-cols-4 gap-2">
-                        {slots.map((slot) => (
+                        {slots.map((slot: string) => (
                           <label key={slot} className={`text-center p-2 rounded-lg border text-sm cursor-pointer transition-colors
                             ${watch('start_time') === slot ? 'border-sage-600 bg-sage-600 text-white' : 'border-sage-200 hover:border-sage-400'}`}>
                             <input type="radio" value={slot} {...register('start_time')} className="sr-only" />
@@ -216,11 +216,11 @@ export default function BookingPage() {
                 <div className="rounded-xl bg-sage-50 p-5 space-y-3 mb-6">
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">Service</span>
-                    <span className="font-medium">{services?.find(s => s.id === serviceId)?.name}</span>
+                    <span className="font-medium">{services?.find((s: Service) => s.id === serviceId)?.name}</span>
                   </div>
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">Trainer</span>
-                    <span className="font-medium">{trainers?.find(t => t.id === trainerId)?.users?.name}</span>
+                    <span className="font-medium">{trainers?.find((t: Trainer) => t.id === trainerId)?.users?.name}</span>
                   </div>
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">Date</span>
@@ -232,7 +232,7 @@ export default function BookingPage() {
                   </div>
                   <div className="border-t pt-3 flex justify-between text-sm font-bold">
                     <span>Total</span>
-                    <span className="text-sage-700">${services?.find(s => s.id === serviceId)?.price}</span>
+                    <span className="text-sage-700">${services?.find((s: Service) => s.id === serviceId)?.price}</span>
                   </div>
                 </div>
                 <div className="flex gap-3">

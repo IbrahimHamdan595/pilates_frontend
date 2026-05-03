@@ -39,7 +39,7 @@ export default function TrainerDetailPage() {
   useEffect(() => {
     if (availability && availability.length > 0) {
       const updated = defaultSlots();
-      availability.forEach((a) => {
+      availability.forEach((a: Availability) => {
         updated[a.day_of_week] = { enabled: true, start_time: a.start_time, end_time: a.end_time };
       });
       setSlots(updated);
@@ -136,7 +136,7 @@ export default function TrainerDetailPage() {
             <h2 className="font-semibold">Recent Sessions</h2>
           </div>
           <div className="divide-y">
-            {(bookings ?? []).slice(0, 8).map((b) => (
+            {(bookings ?? []).slice(0, 8).map((b: Booking) => (
               <div key={b.id} className="px-6 py-3 flex items-center gap-4">
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium truncate">{(b as any).users?.name}</p>

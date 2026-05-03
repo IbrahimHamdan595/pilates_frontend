@@ -97,7 +97,7 @@ export default function AdminDashboard() {
               </tr>
             </thead>
             <tbody className="divide-y">
-              {(recentBookings ?? []).slice(0, 8).map((b) => (
+              {(recentBookings ?? []).slice(0, 8).map((b: Booking) => (
                 <tr key={b.id} className="hover:bg-muted/20 transition-colors">
                   <td className="py-3 px-6 font-medium">{(b as any).users?.name}</td>
                   <td className="py-3 px-4 text-muted-foreground">{(b as any).services?.name}</td>

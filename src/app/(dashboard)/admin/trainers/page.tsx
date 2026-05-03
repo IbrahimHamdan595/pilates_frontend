@@ -62,7 +62,7 @@ export default function AdminTrainersPage() {
         <p className="text-muted-foreground">Loading…</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-          {(trainers ?? []).map((t) => (
+          {(trainers ?? []).map((t: Trainer) => (
             <div key={t.id} className="rounded-xl border bg-card p-6 shadow-sm">
               <div className="flex items-start gap-4 mb-4">
                 <div className="h-12 w-12 rounded-full bg-sage-200 flex items-center justify-center text-sage-700 font-semibold">
@@ -117,7 +117,7 @@ export default function AdminTrainersPage() {
                 <select value={userId} onChange={(e) => setUserId(e.target.value)}
                   className="w-full rounded-lg border px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
                   <option value="">Select a user…</option>
-                  {(clientUsers ?? []).map((u) => (
+                  {(clientUsers ?? []).map((u: User) => (
                     <option key={u.id} value={u.id}>{u.name} ({u.email})</option>
                   ))}
                 </select>
