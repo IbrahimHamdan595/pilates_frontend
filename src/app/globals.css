@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 155 20% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 155 20% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 155 20% 10%;
+
+    /* Sage green primary */
+    --primary: 155 35% 35%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 155 15% 92%;
+    --secondary-foreground: 155 35% 20%;
+
+    --muted: 155 10% 95%;
+    --muted-foreground: 155 10% 45%;
+
+    --accent: 42 75% 50%;
+    --accent-foreground: 0 0% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 155 15% 88%;
+    --input: 155 15% 88%;
+    --ring: 155 35% 35%;
+
+    --radius: 0.625rem;
+  }
+
+  .dark {
+    --background: 155 25% 7%;
+    --foreground: 155 10% 95%;
+    --card: 155 20% 10%;
+    --card-foreground: 155 10% 95%;
+    --primary: 155 35% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 155 20% 18%;
+    --secondary-foreground: 155 10% 90%;
+    --muted: 155 15% 15%;
+    --muted-foreground: 155 10% 55%;
+    --accent: 42 65% 45%;
+    --accent-foreground: 0 0% 100%;
+    --border: 155 15% 20%;
+    --input: 155 15% 20%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
